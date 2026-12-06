@@ -43,7 +43,6 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 - While WinHabit runs it replaces the built-in ⌘ Tab app switcher; quitting WinHabit brings it back.
 - With the default keys, ⌘ + arrow no longer moves the text cursor to the start or end of a line. Pick different snap keys from the menu if you rely on that.
 - The switcher lists windows on the current desktop, plus an entry for each app whose windows are full screen or on another desktop.
-- WinHabit relies on some macOS behavior Apple does not document, so a major macOS update can require an update to WinHabit.
 
 ## Building from source
 
