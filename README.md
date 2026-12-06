@@ -24,12 +24,10 @@ macOS 14 or later, Apple silicon or Intel.
 
 1. **[Download WinHabit.dmg](https://github.com/reid-niermann/WinHabit-for-macOS/releases/latest/download/WinHabit.dmg)** (always the latest version; older ones are on the [Releases page](https://github.com/reid-niermann/WinHabit-for-macOS/releases)).
 2. Open it and drag WinHabit to Applications.
-3. Open WinHabit. The first time, macOS will say it could not verify the app, because it is not yet signed with a paid Apple developer certificate. To allow it: open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to WinHabit.
+3. Open WinHabit. It is signed and notarized by Apple, so it opens like any other downloaded app.
 4. The welcome guide then asks for two permissions:
    - **Accessibility** (required): lets WinHabit respond to its shortcuts and move and focus windows.
    - **Screen Recording** (optional): only used to draw window thumbnails. Without it the switcher shows app icons.
-
-After installing an update, macOS may ask for these two permissions again.
 
 ## Privacy and security
 
@@ -52,8 +50,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 Needs Apple's command line tools (`xcode-select --install`).
 
     ./build.sh        # makes build/WinHabit.app (Apple silicon + Intel)
-    ./package.sh      # makes the downloadable disk image
-    ./release.sh      # same, but signed and notarized; needs a Developer ID certificate
+    ./release.sh      # makes the signed, notarized disk image; needs a Developer ID certificate
+    ./package.sh      # makes an unsigned disk image, for building without a certificate
 
 Settings such as the version, app ID and donation link are in `config.sh`.
 The icon is drawn by `tools/make_icon.swift`.

@@ -8,7 +8,7 @@ BUILD="1"                # increase by one for every release
 # Unique ID for the app. Use your own reverse-domain ID before publishing, for example
 # com.yourname.winhabit. Changing it makes macOS treat the app as new, so the
 # Accessibility and Screen Recording permissions must be granted again.
-BUNDLE_ID="local.tabsnap"
+BUNDLE_ID="io.github.reid-niermann.winhabit"
 
 # Where "Support WinHabit" sends people (Buy Me a Coffee, Ko-fi, GitHub Sponsors, PayPal.me ...).
 DONATE_URL="https://buymeacoffee.com/reidniermann"
