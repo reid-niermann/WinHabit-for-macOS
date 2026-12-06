@@ -88,7 +88,8 @@ final class WindowCell: NSView {
         if dimmed {
             let name = window.minimized ? "minus.circle.fill" : "eye.slash.circle.fill"
             let size = 26 * scale
-            let badge = NSImageView(frame: NSRect(x: thumbFrame.midX - size / 2, y: thumbFrame.midY - size / 2,
+            // In the corner, so it doesn't cover the app icon when there is no thumbnail.
+            let badge = NSImageView(frame: NSRect(x: thumbFrame.maxX - size - 6 * scale, y: thumbFrame.minY + 6 * scale,
                                                   width: size, height: size))
             let cfg = NSImage.SymbolConfiguration(pointSize: size * 0.85, weight: .regular)
                 .applying(.init(paletteColors: [.white, NSColor.black.withAlphaComponent(0.55)]))
@@ -96,8 +97,6 @@ final class WindowCell: NSView {
                                   accessibilityDescription: window.minimized ? "Minimized" : "Hidden")?
                 .withSymbolConfiguration(cfg)
             badge.imageScaling = .scaleProportionallyUpOrDown
-            // Sits in the corner when only the app icon is showing, so it doesn't cover it.
-            badge.setFrameOrigin(NSPoint(x: thumbFrame.maxX - size - 6 * scale, y: thumbFrame.minY + 6 * scale))
             addSubview(badge)
         }
 

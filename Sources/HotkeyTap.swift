@@ -34,7 +34,6 @@ final class HotkeyTap {
     private let switcher: Switcher
     private let snapper: Snapper
     var snapModifier = SnapModifier.current
-    private var secureInput = false
     private var secureTimer: Timer?
 
     private static let modifierMask: CGEventFlags = [.maskCommand, .maskShift, .maskControl, .maskAlternate]
@@ -70,12 +69,10 @@ final class HotkeyTap {
 
         // While a password field has focus macOS hides keystrokes from this hook, so Command+Tab
         // would do nothing. Give the built-in switcher back for as long as that lasts.
-        let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
-            guard let self else { return }
+        let t = Timer(timeInterval: 0.5, repeats: true) { _ in
             // Re-applied every tick, not just on change, so the state self-corrects if
             // anything else (such as a previous copy's watchdog) flips it.
-            self.secureInput = IsSecureEventInputEnabled()
-            NativeSwitcher.setEnabled(self.secureInput)
+            NativeSwitcher.setEnabled(IsSecureEventInputEnabled())
         }
         t.tolerance = 0.25   // lets the system batch this wake-up with others
         RunLoop.main.add(t, forMode: .common)

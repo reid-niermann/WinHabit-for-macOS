@@ -4,7 +4,14 @@ import Cocoa
 enum AppInfo {
     static var donationURL: URL? {
         guard let s = Bundle.main.object(forInfoDictionaryKey: "WHDonationURL") as? String, !s.isEmpty else { return nil }
-        return URL(string: s)
+        // Web links only: never hand some other kind of URL (a file, another app's scheme) to the system.
+        guard let url = URL(string: s), url.scheme?.lowercased() == "https", url.host != nil else { return nil }
+        return url
+    }
+
+    /// The name shown to people, e.g. in the menu and the welcome guide.
+    static var displayName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "WinHabit"
     }
 
     static func openDonationPage() {
@@ -105,7 +112,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
 
         let stack = NSStackView(views: [
             icon,
-            label("Welcome to WinHabit", size: 20, weight: .bold),
+            label("Welcome to \(AppInfo.displayName)", size: 20, weight: .bold),
             label("Windows-style window switching and snapping for your Mac.", size: 13, color: .secondaryLabelColor),
             label("Permissions", size: 11, weight: .semibold, color: .tertiaryLabelColor),
             permissionRow(status: axStatus, title: "Accessibility (required)",
@@ -153,7 +160,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
 
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 560),
                          styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        w.title = "WinHabit"
+        w.title = AppInfo.displayName
         w.isReleasedWhenClosed = false
         w.contentView = content
         w.delegate = self

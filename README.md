@@ -1,6 +1,6 @@
 <img src="Resources/icon.png" width="96" alt="WinHabit icon">
 
-# WinHabit
+# WinHabit for MacOS
 
 Windows-style window switching and snapping for macOS. Free.
 
@@ -33,9 +33,14 @@ The welcome guide then asks for two permissions:
 
 WinHabit is free. If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/reidniermann).
 
-## Privacy
+## Privacy and security
 
-WinHabit collects nothing and makes no network connections. Thumbnails are held in memory only and are never saved or sent anywhere.
+- WinHabit collects nothing and makes no network connections. The only link it opens is the donation page, and only when you click Support.
+- To respond to its shortcuts it has to see key presses system-wide. It looks only at which key and which modifiers were pressed, to recognise its own shortcuts. It never records, stores or sends what you type, and macOS hides password fields from it entirely.
+- Thumbnails are held in memory only, never saved or sent anywhere, and are dropped when their window closes.
+- The app runs with Apple's hardened runtime, so other software cannot inject code into it to borrow its permissions.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## Good to know
 

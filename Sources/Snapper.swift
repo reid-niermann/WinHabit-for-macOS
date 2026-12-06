@@ -122,14 +122,14 @@ final class Snapper {
 
         switch action {
         case .to(let newState, let scr):
-            apply(newState, on: scr, to: win, wid: wid, from: frame, restore: records[wid]?.restore ?? frame)
+            apply(newState, on: scr, to: win, wid: wid, restore: records[wid]?.restore ?? frame)
             // Like Windows: with one half filled, offer the other windows for the empty half.
             if SnapAssist.enabled, newState == .left || newState == .right {
                 let other: State = newState == .left ? .right : .left
                 assist.show(in: rect(other, on: scr), excluding: wid) { [weak self] chosen in
                     guard let self, let f = AX.frame(chosen.element) else { return }
                     let restore = self.records[chosen.id].flatMap { self.close($0.applied, f) ? $0.restore : nil } ?? f
-                    self.apply(other, on: scr, to: chosen.element, wid: chosen.id, from: f, restore: restore)
+                    self.apply(other, on: scr, to: chosen.element, wid: chosen.id, restore: restore)
                     WindowStore.shared.noteFocused(chosen.id)
                     WindowFocus.focus(chosen)
                 }
@@ -157,7 +157,7 @@ final class Snapper {
               let dest = neighbour(of: cur, dir, in: screens, wrap: true) else { return }
 
         if let r = records[wid], close(r.applied, frame) {
-            apply(r.state, on: dest, to: win, wid: wid, from: frame, restore: r.restore)
+            apply(r.state, on: dest, to: win, wid: wid, restore: r.restore)
             return
         }
         records[wid] = nil
@@ -171,8 +171,7 @@ final class Snapper {
         AX.setFrame(win, target)
     }
 
-    private func apply(_ state: State, on scr: CGRect, to win: AXUIElement, wid: CGWindowID,
-                       from old: CGRect, restore: CGRect) {
+    private func apply(_ state: State, on scr: CGRect, to win: AXUIElement, wid: CGWindowID, restore: CGRect) {
         AX.setFrame(win, rect(state, on: scr))
         var actual = AX.frame(win) ?? rect(state, on: scr)
         // A window that refuses to get as small as its slot would hang off the right or bottom

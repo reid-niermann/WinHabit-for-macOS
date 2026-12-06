@@ -19,13 +19,15 @@ rm -rf build/obj
 
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
+# Values from config.sh are escaped so characters like & or < cannot break the file.
+esc() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>$APP_NAME</string>
-    <key>CFBundleDisplayName</key><string>$APP_NAME</string>
+    <key>CFBundleName</key><string>$(esc "$DISPLAY_NAME")</string>
+    <key>CFBundleDisplayName</key><string>$(esc "$DISPLAY_NAME")</string>
     <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
     <key>CFBundleExecutable</key><string>$APP_NAME</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
@@ -37,8 +39,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSHumanReadableCopyright</key><string>$COPYRIGHT</string>
-    <key>WHDonationURL</key><string>$DONATE_URL</string>
+    <key>NSHumanReadableCopyright</key><string>$(esc "$COPYRIGHT")</string>
+    <key>WHDonationURL</key><string>$(esc "$DONATE_URL")</string>
 </dict>
 </plist>
 PLIST

@@ -30,10 +30,14 @@ enum AX {
         var p: CFTypeRef?, s: CFTypeRef?
         guard AXUIElementCopyAttributeValue(el, kAXPositionAttribute as CFString, &p) == .success,
               AXUIElementCopyAttributeValue(el, kAXSizeAttribute as CFString, &s) == .success,
-              let p, let s else { return nil }
+              let p, let s,
+              CFGetTypeID(p) == AXValueGetTypeID(), CFGetTypeID(s) == AXValueGetTypeID() else { return nil }
         var pt = CGPoint.zero, sz = CGSize.zero
-        AXValueGetValue(p as! AXValue, .cgPoint, &pt)
-        AXValueGetValue(s as! AXValue, .cgSize, &sz)
+        guard AXValueGetValue(p as! AXValue, .cgPoint, &pt), AXValueGetValue(s as! AXValue, .cgSize, &sz) else { return nil }
+        // These numbers come from another app, so don't trust them to be sane.
+        let limit: CGFloat = 100_000
+        guard [pt.x, pt.y, sz.width, sz.height].allSatisfy({ $0.isFinite && abs($0) < limit }),
+              sz.width >= 0, sz.height >= 0 else { return nil }
         return CGRect(origin: pt, size: sz)
     }
 

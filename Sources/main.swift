@@ -81,7 +81,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         for (title, action) in [("Welcome Guide…", #selector(showWelcome)),
-                                ("About WinHabit", #selector(showAbout)),
+                                ("About \(AppInfo.displayName)", #selector(showAbout)),
                                 ("Support WinHabit ♥", #selector(donate))] {
             let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
             item.target = self
@@ -89,7 +89,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(.separator())
 
-        let quit = NSMenuItem(title: "Quit WinHabit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Quit \(AppInfo.displayName)", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
     }
 
@@ -145,18 +145,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 if CommandLine.arguments.contains("--dump") {
     print("accessibility trusted:", AXIsProcessTrusted())
     print("screen recording:", CGPreflightScreenCaptureAccess())
-    print("sandboxed:", ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil)
-    let probe = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap,
-                                  eventsOfInterest: CGEventMask(1 << CGEventType.keyDown.rawValue),
-                                  callback: { _, _, e, _ in Unmanaged.passUnretained(e) }, userInfo: nil)
-    print("keyboard hook:", probe != nil ? "ok" : "refused")
-    if let front = NSWorkspace.shared.frontmostApplication {
-        var v: CFTypeRef?
-        let e = AXUIElementCopyAttributeValue(AXUIElementCreateApplication(front.processIdentifier),
-                                              kAXWindowsAttribute as CFString, &v)
-        print("window query on", front.localizedName ?? "?", "-> error code", e.rawValue)
-    }
-    if let w = AX.focusedWindow() { print("focused window frame:", AX.frame(w) as Any) } else { print("focused window: none") }
     for w in WindowList.snapshot().windows {
         print(w.id, w.app.localizedName ?? "?", "|", w.title, w.minimized ? "(minimized)" : "")
     }
