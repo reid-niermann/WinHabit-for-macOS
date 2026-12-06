@@ -15,18 +15,6 @@ Windows-style window switching and snapping for macOS. Free.
 
 WinHabit lives in the menu bar. From its icon you can change the snap keys (⌘, ⌃⌥ or ⌃⌘ plus arrows), turn the snap picker off, launch at login, check for updates, and quit. You can also hide the icon; open WinHabit from Applications again to bring it back.
 
-## Screenshots
-
-After snapping a window to one half, pick another for the empty half:
-
-![A window snapped to the left half, with other windows offered for the right half](screenshots/snapping.png)
-
-The welcome guide walks through the two permissions and the shortcuts:
-
-<img src="screenshots/welcome.png" width="500" alt="The WinHabit welcome guide">
-
-The switcher and snapping pictures use sample windows.
-
 ## Support
 
 WinHabit is free. If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/reidniermann).
