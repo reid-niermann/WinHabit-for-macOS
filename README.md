@@ -1,5 +1,3 @@
-<img src="Resources/icon.png" width="96" alt="WinHabit icon">
-
 # WinHabit for macOS
 
 Windows-style window switching and snapping for macOS. Free.
