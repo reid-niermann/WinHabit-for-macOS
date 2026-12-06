@@ -4,6 +4,8 @@
 
 Windows-style window switching and snapping for macOS. Free.
 
+![The WinHabit window switcher showing a grid of window thumbnails](screenshots/switcher.png)
+
 - **⌘ Tab** switches between *windows* (not apps), with live thumbnails. Hold ⌘ and tap Tab; ⇧ goes back; arrow keys and the mouse work too; Esc cancels.
 - While the switcher is open, **Q** quits the selected window's app and **⇧ Q** offers to quit (or force quit) every app, after asking you to confirm.
 - **⌘ ← / →** snaps the current window to the left or right half. Press again to push it to the next display; press the opposite arrow to restore it.
@@ -12,6 +14,18 @@ Windows-style window switching and snapping for macOS. Free.
 - After snapping to a half, WinHabit offers your other windows for the empty half.
 
 WinHabit lives in the menu bar. From its icon you can change the snap keys (⌘, ⌃⌥ or ⌃⌘ plus arrows), turn the snap picker off, launch at login, check for updates, and quit. You can also hide the icon; open WinHabit from Applications again to bring it back.
+
+## Screenshots
+
+After snapping a window to one half, pick another for the empty half:
+
+![A window snapped to the left half, with other windows offered for the right half](screenshots/snapping.png)
+
+The welcome guide walks through the two permissions and the shortcuts:
+
+<img src="screenshots/welcome.png" width="500" alt="The WinHabit welcome guide">
+
+The switcher and snapping pictures use sample windows.
 
 ## Support
 
