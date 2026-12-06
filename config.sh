@@ -2,8 +2,8 @@
 
 APP_NAME="WinHabit"                 # file name of the app
 DISPLAY_NAME="WinHabit for macOS"   # name shown to people
-VERSION="1.0.1"          # shown to users
-BUILD="2"                # increase by one for every release
+VERSION="1.0.2"          # shown to users
+BUILD="3"                # increase by one for every release
 
 # Unique ID for the app. Changing it makes macOS treat the app as new, so everyone would
 # have to grant the Accessibility and Screen Recording permissions again.

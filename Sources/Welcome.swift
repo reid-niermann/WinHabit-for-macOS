@@ -127,6 +127,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
             shortcutRow("⌘ ← / →", "Snap to the left or right half."),
             shortcutRow("⌘ ↑ / ↓", "Maximize, quarter, restore or minimize."),
             shortcutRow("⌘ ⇧ ← / →", "Move the window to another display."),
+            shortcutRow("Q / ⇧Q in the switcher", "Quit the selected app, or all apps (asks first)."),
             label("WinHabit lives in the menu bar. Change the snap keys, or quit, from its icon there.",
                   size: 12, color: .secondaryLabelColor),
             footer,
@@ -140,8 +141,9 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
         stack.setCustomSpacing(6, after: stack.views[7])
         stack.setCustomSpacing(6, after: stack.views[8])
         stack.setCustomSpacing(6, after: stack.views[9])
-        stack.setCustomSpacing(18, after: stack.views[10])
+        stack.setCustomSpacing(6, after: stack.views[10])
         stack.setCustomSpacing(18, after: stack.views[11])
+        stack.setCustomSpacing(18, after: stack.views[12])
         stack.edgeInsets = NSEdgeInsets(top: 24, left: 28, bottom: 20, right: 28)
         stack.translatesAutoresizingMaskIntoConstraints = false
 

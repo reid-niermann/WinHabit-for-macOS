@@ -271,6 +271,46 @@ final class Switcher {
         if presented { present() }
     }
 
+    // MARK: Quitting apps from the switcher
+
+    /// Q: ask the selected window's app to quit (it can still prompt to save). The switcher
+    /// stays open and drops the app's windows once it has gone.
+    func quitSelectedApp() {
+        guard isActive, selected < windows.count else { return }
+        let app = windows[selected].app
+        if !app.terminate() { NSSound.beep() }
+        store.refreshSoon()
+    }
+
+    /// Shift+Q: offer to quit every app. Always asks first, because this can lose unsaved work.
+    func confirmQuitAll() {
+        guard isActive else { return }
+        dismiss()
+        let me = getpid()
+        let apps = NSWorkspace.shared.runningApplications.filter {
+            $0.activationPolicy == .regular && $0.processIdentifier != me && $0.bundleIdentifier != "com.apple.finder"
+        }
+        guard !apps.isEmpty else { return }
+        let names = apps.compactMap { $0.localizedName }.sorted().joined(separator: ", ")
+
+        let a = NSAlert()
+        a.alertStyle = .warning
+        a.messageText = apps.count == 1 ? "Quit 1 app?" : "Quit all \(apps.count) apps?"
+        a.informativeText = "\(names).\n\nQuit All lets each app ask about unsaved changes. "
+            + "Force Quit All closes them immediately and unsaved changes are lost. Finder stays open."
+        a.addButton(withTitle: "Quit All")
+        a.addButton(withTitle: "Cancel")
+        let force = a.addButton(withTitle: "Force Quit All")
+        force.hasDestructiveAction = true
+        NSApp.activate(ignoringOtherApps: true)
+        switch a.runModal() {
+        case .alertFirstButtonReturn:  for app in apps { app.terminate() }
+        case .alertThirdButtonReturn:  for app in apps { app.forceTerminate() }
+        default:                       break
+        }
+        store.refreshSoon()
+    }
+
     func cancel() {
         guard isActive else { return }
         dismiss()
@@ -382,13 +422,15 @@ final class Switcher {
         rowOf = [Int](repeating: 0, count: windows.count)
         for (r, row) in l.rows.enumerated() { for i in row { rowOf[i] = r } }
 
-        let bg = NSVisualEffectView(frame: NSRect(origin: .zero, size: l.size))
+        // Room under the grid for a one-line key hint.
+        let footer: CGFloat = 20
+        let bg = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: l.size.width, height: l.size.height + footer))
         Switcher.style(bg)
 
         cells = []
         for (i, w) in windows.enumerated() {
             let f = l.frames[i]
-            let cell = WindowCell(frame: NSRect(x: f.minX, y: l.size.height - f.maxY, width: f.width, height: f.height),
+            let cell = WindowCell(frame: NSRect(x: f.minX, y: footer + l.size.height - f.maxY, width: f.width, height: f.height),
                                   index: i, window: w, thumbnail: Thumbnails.shared.cache[w.id], scale: scale)
             cell.onHover = { [weak self] i in self?.select(i) }
             cell.onClick = { [weak self] i in self?.select(i); self?.commit() }
@@ -399,8 +441,17 @@ final class Switcher {
 
         presentToken += 1
         panel.contentView = bg
-        panel.setFrame(NSRect(x: avail.midX - l.size.width / 2, y: avail.midY - l.size.height / 2,
-                              width: l.size.width, height: l.size.height), display: true)
+        let hint = NSTextField(labelWithString: "Q  quit app      ⇧Q  quit all apps      Esc  cancel")
+        hint.font = .systemFont(ofSize: 11, weight: .medium)
+        hint.textColor = NSColor.white.withAlphaComponent(0.5)
+        hint.alignment = .center
+        hint.lineBreakMode = .byTruncatingTail
+        hint.frame = NSRect(x: 12, y: 11, width: l.size.width - 24, height: 15)
+        bg.addSubview(hint)
+
+        let total = NSSize(width: l.size.width, height: l.size.height + footer)
+        panel.setFrame(NSRect(x: avail.midX - total.width / 2, y: avail.midY - total.height / 2,
+                              width: total.width, height: total.height), display: true)
         // Appears at once (no fade-in) so it feels immediate; only the dismissal fades.
         panel.alphaValue = 1
         panel.orderFrontRegardless()

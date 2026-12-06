@@ -11,8 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "rectangle.split.2x1",
-                                           accessibilityDescription: "WinHabit")
+        statusItem.button?.image = MenuBarIcon.make()
+        statusItem.isVisible = !UserDefaults.standard.bool(forKey: "hideMenuBarIcon")
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
@@ -29,6 +29,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if !ready || !UserDefaults.standard.bool(forKey: "welcomed") { welcome.show() }
         Updater.shared.start()
+    }
+
+    /// Opening WinHabit again while it is running (from Applications, Spotlight or Launchpad)
+    /// is the way back to a hidden menu bar icon.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !statusItem.isVisible {
+            UserDefaults.standard.set(false, forKey: "hideMenuBarIcon")
+            statusItem.isVisible = true
+        }
+        return false
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -75,6 +85,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(assistItem)
 
         menu.addItem(.separator())
+        let hide = NSMenuItem(title: "Hide Menu Bar Icon…", action: #selector(hideMenuBarIcon), keyEquivalent: "")
+        hide.target = self
+        menu.addItem(hide)
         let login = NSMenuItem(title: "Launch at Login", action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
@@ -107,6 +120,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let raw = sender.representedObject as? String, let m = SnapModifier(rawValue: raw) else { return }
         SnapModifier.current = m
         tap.snapModifier = m
+    }
+
+    @objc private func hideMenuBarIcon() {
+        // Without the icon there is no visible way back, so say how before hiding it.
+        let a = NSAlert()
+        a.messageText = "Hide the menu bar icon?"
+        a.informativeText = "\(AppInfo.displayName) keeps running and its shortcuts keep working. "
+            + "To show the icon again, open WinHabit from your Applications folder."
+        a.addButton(withTitle: "Hide Icon")
+        a.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        guard a.runModal() == .alertFirstButtonReturn else { return }
+        UserDefaults.standard.set(true, forKey: "hideMenuBarIcon")
+        statusItem.isVisible = false
     }
 
     @objc private func checkForUpdates() { Updater.shared.check(userInitiated: true) }

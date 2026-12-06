@@ -104,6 +104,7 @@ final class HotkeyTap {
                 case 125:     DispatchQueue.main.async { sw.stepRow(1) }
                 case 126:     DispatchQueue.main.async { sw.stepRow(-1) }
                 case 53:      DispatchQueue.main.async { sw.cancel() }               // esc
+                case 12:      DispatchQueue.main.async { shift ? sw.confirmQuitAll() : sw.quitSelectedApp() }  // Q
                 case 36, 49:  DispatchQueue.main.async { sw.commit() }               // return, space
                 default:      break
                 }
