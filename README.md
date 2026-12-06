@@ -11,6 +11,8 @@ Windows-style window switching and snapping for macOS. Free.
 - **⌘ ⇧ ← / →** moves the window to another display.
 - After snapping to a half, WinHabit offers your other windows for the empty half.
 
+Inside Parallels, VMware Fusion, UTM, VirtualBox and remote desktop apps, WinHabit steps aside so the shortcuts go to the other system; you can turn that off from the menu.
+
 WinHabit lives in the menu bar. From its icon you can change the snap keys (⌘, ⌃⌥ or ⌃⌘ plus arrows), turn the snap picker off, launch at login, check for updates, and quit. You can also hide the icon; open WinHabit from Applications again to bring it back.
 
 ## Support

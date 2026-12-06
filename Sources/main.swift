@@ -84,6 +84,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         assistItem.state = SnapAssist.enabled ? .on : .off
         menu.addItem(assistItem)
 
+        let vmItem = NSMenuItem(title: "Pause in Virtual Machines", action: #selector(toggleVMPause), keyEquivalent: "")
+        vmItem.target = self
+        vmItem.state = VirtualMachines.pauseEnabled ? .on : .off
+        vmItem.toolTip = "Leaves the shortcuts to Parallels, VMware, UTM, VirtualBox and remote desktops while one is in front."
+        menu.addItem(vmItem)
+
         menu.addItem(.separator())
         let hide = NSMenuItem(title: "Hide Menu Bar Icon…", action: #selector(hideMenuBarIcon), keyEquivalent: "")
         hide.target = self
@@ -121,6 +127,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         SnapModifier.current = m
         tap.snapModifier = m
     }
+
+    @objc private func toggleVMPause() { VirtualMachines.pauseEnabled.toggle() }
 
     @objc private func hideMenuBarIcon() {
         // Without the icon there is no visible way back, so say how before hiding it.

@@ -66,13 +66,14 @@ final class HotkeyTap {
         NativeSwitcher.setEnabled(false)
         NativeSwitcher.startWatchdog()
         WindowStore.shared.start()
+        VirtualMachines.shared.start()
 
         // While a password field has focus macOS hides keystrokes from this hook, so Command+Tab
         // would do nothing. Give the built-in switcher back for as long as that lasts.
         let t = Timer(timeInterval: 0.5, repeats: true) { _ in
             // Re-applied every tick, not just on change, so the state self-corrects if
             // anything else (such as a previous copy's watchdog) flips it.
-            NativeSwitcher.setEnabled(IsSecureEventInputEnabled())
+            NativeSwitcher.setEnabled(IsSecureEventInputEnabled() || VirtualMachines.shared.isFrontmost)
         }
         t.tolerance = 0.25   // lets the system batch this wake-up with others
         RunLoop.main.add(t, forMode: .common)
@@ -89,6 +90,10 @@ final class HotkeyTap {
         let key = event.getIntegerValueField(.keyboardEventKeycode)
         let mods = event.flags.intersection(Self.modifierMask)
         let sw = switcher
+
+        // In a virtual machine the guest handles these keys itself (unless our switcher was
+        // already open when the VM came forward, in which case it still has to be closed).
+        if VirtualMachines.shared.isFrontmost, !sw.isActive, !snapper.assist.isActive { return false }
 
         if sw.isActive {
             switch type {
