@@ -22,7 +22,7 @@ macOS 14 or later, Apple silicon or Intel.
 
 ## Install
 
-1. Download the latest `WinHabit-x.y.z.dmg` from the [Releases page](https://github.com/reid-niermann/WinHabit-for-macOS/releases/latest).
+1. **[Download WinHabit.dmg](https://github.com/reid-niermann/WinHabit-for-macOS/releases/latest/download/WinHabit.dmg)** (always the latest version; older ones are on the [Releases page](https://github.com/reid-niermann/WinHabit-for-macOS/releases)).
 2. Open it and drag WinHabit to Applications.
 3. Open WinHabit. The first time, macOS will say it could not verify the app, because it is not yet signed with a paid Apple developer certificate. To allow it: open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to WinHabit.
 4. The welcome guide then asks for two permissions:

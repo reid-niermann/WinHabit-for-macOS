@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes build/WinHabit-<version>.dmg for sharing WITHOUT an Apple Developer ID.
+# Makes build/WinHabit.dmg for sharing WITHOUT an Apple Developer ID.
 # The app is not notarized, so people must approve it once in
 # System Settings > Privacy & Security > Open Anyway (see README).
 # With a Developer ID certificate, use release.sh instead.
@@ -11,7 +11,7 @@ SIGN_IDENTITY="-" ./build.sh
 APP="build/$APP_NAME.app"
 codesign --verify --strict "$APP"
 
-DMG="build/$APP_NAME-$VERSION.dmg"
+DMG="build/$APP_NAME.dmg"
 STAGE="$(mktemp -d)"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"

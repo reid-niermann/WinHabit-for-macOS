@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes a notarized disk image for public download: build/WinHabit-<version>.dmg
+# Makes a notarized disk image for public download: build/WinHabit.dmg
 #
 # One-time setup (needs a paid Apple Developer Program membership):
 #   1. Create a "Developer ID Application" certificate in Xcode
@@ -23,7 +23,7 @@ APP="build/$APP_NAME.app"
 codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
 codesign --verify --strict --verbose=2 "$APP"
 
-DMG="build/$APP_NAME-$VERSION.dmg"
+DMG="build/$APP_NAME.dmg"
 STAGE="$(mktemp -d)"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
