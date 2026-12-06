@@ -40,6 +40,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSHumanReadableCopyright</key><string>$(esc "$COPYRIGHT")</string>
+    <key>WHUpdateRepo</key><string>$(esc "$GITHUB_REPO")</string>
     <key>WHDonationURL</key><string>$(esc "$DONATE_URL")</string>
 </dict>
 </plist>

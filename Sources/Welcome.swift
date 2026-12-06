@@ -36,6 +36,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
     private let scStatus = NSImageView()
     private let axButton = NSButton()
     private let scButton = NSButton()
+    private var askedAccessibility = false
 
     func show() {
         if window == nil { build() }
@@ -162,6 +163,12 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
                          styleMask: [.titled, .closable], backing: .buffered, defer: false)
         w.title = AppInfo.displayName
         w.isReleasedWhenClosed = false
+        // WinHabit has no Dock icon, so once a system permission prompt or System Settings takes
+        // focus, an ordinary window would drop behind everything and look as if it had closed.
+        // Floating keeps the guide in view until the person closes it themselves.
+        w.level = .floating
+        w.hidesOnDeactivate = false
+        w.collectionBehavior = [.moveToActiveSpace]
         w.contentView = content
         w.delegate = self
         window = w
@@ -182,9 +189,16 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
     // MARK: Actions
 
     @objc private func grantAccessibility() {
-        // Adds WinHabit to the list in System Settings and shows the system's own prompt.
-        let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(opts)
+        // The first click shows the system's own prompt (which also adds WinHabit to the list).
+        // macOS shows that prompt only once, so if it was dismissed or denied, later clicks go
+        // straight to the right page of System Settings instead of doing nothing.
+        if askedAccessibility {
+            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
+        } else {
+            askedAccessibility = true
+            let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+            _ = AXIsProcessTrustedWithOptions(opts)
+        }
     }
 
     @objc private func grantScreenRecording() {

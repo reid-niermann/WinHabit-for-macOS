@@ -10,7 +10,7 @@ Windows-style window switching and snapping for macOS. Free.
 - **⌘ ⇧ ← / →** moves the window to another display.
 - After snapping to a half, WinHabit offers your other windows for the empty half.
 
-WinHabit lives in the menu bar. From its icon you can change the snap keys (⌘, ⌃⌥ or ⌃⌘ plus arrows), turn the snap picker off, launch at login, and quit.
+WinHabit lives in the menu bar. From its icon you can change the snap keys (⌘, ⌃⌥ or ⌃⌘ plus arrows), turn the snap picker off, launch at login, check for updates, and quit.
 
 ## Support
 
@@ -31,7 +31,8 @@ macOS 14 or later, Apple silicon or Intel.
 
 ## Privacy and security
 
-- WinHabit collects nothing and makes no network connections. The only link it opens is the donation page, and only when you click Support.
+- WinHabit collects nothing. Its only network use is asking GitHub once a day whether a newer version exists, which you can turn off from the menu. The donation page opens only when you click Support.
+- Updates are installed only with your OK, and only if the download is signed by the same Apple developer as the copy you are running.
 - To respond to its shortcuts it has to see key presses system-wide. It looks only at which key and which modifiers were pressed, to recognise its own shortcuts. It never records, stores or sends what you type, and macOS hides password fields from it entirely.
 - Thumbnails are held in memory only, never saved or sent anywhere, and are dropped when their window closes.
 - The app runs with Apple's hardened runtime, so other software cannot inject code into it to borrow its permissions.
@@ -43,17 +44,6 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 - While WinHabit runs it replaces the built-in ⌘ Tab app switcher; quitting WinHabit brings it back.
 - With the default keys, ⌘ + arrow no longer moves the text cursor to the start or end of a line. Pick different snap keys from the menu if you rely on that.
 - The switcher lists windows on the current desktop, plus an entry for each app whose windows are full screen or on another desktop.
-
-## Building from source
-
-Needs Apple's command line tools (`xcode-select --install`).
-
-    ./build.sh        # makes build/WinHabit.app (Apple silicon + Intel)
-    ./release.sh      # makes the signed, notarized disk image; needs a Developer ID certificate
-    ./package.sh      # makes an unsigned disk image, for building without a certificate
-
-Settings such as the version, app ID and donation link are in `config.sh`.
-The icon is drawn by `tools/make_icon.swift`.
 
 ## Licence
 

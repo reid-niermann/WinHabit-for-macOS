@@ -13,7 +13,6 @@ source ./config.sh
 PROFILE="${NOTARY_PROFILE:-winhabit}"
 
 [ -n "$DONATE_URL" ] || { echo "Set DONATE_URL in config.sh first."; exit 1; }
-[ "$BUNDLE_ID" != "local.tabsnap" ] || { echo "Set your own BUNDLE_ID in config.sh first."; exit 1; }
 IDENTITY="$(security find-identity -v -p codesigning | awk -F'"' '/Developer ID Application/ {print $2; exit}')"
 [ -n "$IDENTITY" ] || { echo "No Developer ID Application certificate found (see the notes at the top of this file)."; exit 1; }
 

@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
         if !ready || !UserDefaults.standard.bool(forKey: "welcomed") { welcome.show() }
+        Updater.shared.start()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -79,6 +80,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
 
+        let update = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        update.target = self
+        menu.addItem(update)
+        let autoUpdate = NSMenuItem(title: "Check for Updates Automatically",
+                                    action: #selector(toggleAutoUpdate), keyEquivalent: "")
+        autoUpdate.target = self
+        autoUpdate.state = Updater.automatic ? .on : .off
+        menu.addItem(autoUpdate)
+
         menu.addItem(.separator())
         for (title, action) in [("Welcome Guide…", #selector(showWelcome)),
                                 ("About \(AppInfo.displayName)", #selector(showAbout)),
@@ -99,6 +109,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tap.snapModifier = m
     }
 
+    @objc private func checkForUpdates() { Updater.shared.check(userInitiated: true) }
+    @objc private func toggleAutoUpdate() { Updater.automatic.toggle() }
     @objc private func showWelcome() { welcome.show() }
     @objc private func donate() { AppInfo.openDonationPage() }
 
@@ -149,6 +161,27 @@ if CommandLine.arguments.contains("--dump") {
         print(w.id, w.app.localizedName ?? "?", "|", w.title, w.minimized ? "(minimized)" : "")
     }
     exit(0)
+}
+
+// `WinHabit --install-update` updates without any prompts (same checks as the in-app updater).
+if CommandLine.arguments.contains("--install-update") {
+    Task {
+        do {
+            let release = try await Updater.shared.fetchLatest()
+            guard Updater.isNewer(release.version, than: Updater.shared.currentVersion) else {
+                print("Already up to date (\(Updater.shared.currentVersion)).")
+                exit(0)
+            }
+            print("Installing \(release.version)…")
+            try await Updater.shared.install(release)
+            print("Installed \(release.version).")
+            Updater.relaunch(quitOthers: true)
+        } catch {
+            print("Update failed: \(error.localizedDescription)")
+            exit(1)
+        }
+    }
+    dispatchMain()
 }
 
 // Helper mode: see NativeSwitcher.startWatchdog.

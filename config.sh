@@ -2,13 +2,15 @@
 
 APP_NAME="WinHabit"                 # file name of the app
 DISPLAY_NAME="WinHabit for macOS"   # name shown to people
-VERSION="1.0.0"          # shown to users
-BUILD="1"                # increase by one for every release
+VERSION="1.0.1"          # shown to users
+BUILD="2"                # increase by one for every release
 
-# Unique ID for the app. Use your own reverse-domain ID before publishing, for example
-# com.yourname.winhabit. Changing it makes macOS treat the app as new, so the
-# Accessibility and Screen Recording permissions must be granted again.
+# Unique ID for the app. Changing it makes macOS treat the app as new, so everyone would
+# have to grant the Accessibility and Screen Recording permissions again.
 BUNDLE_ID="io.github.reid-niermann.winhabit"
+
+# GitHub repository ("owner/name") whose latest release the app checks for updates.
+GITHUB_REPO="reid-niermann/WinHabit-for-macOS"
 
 # Where "Support WinHabit" sends people (Buy Me a Coffee, Ko-fi, GitHub Sponsors, PayPal.me ...).
 DONATE_URL="https://buymeacoffee.com/reidniermann"
