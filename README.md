@@ -1,6 +1,6 @@
 <img src="Resources/icon.png" width="96" alt="WinHabit icon">
 
-# WinHabit for MacOS
+# WinHabit for macOS
 
 Windows-style window switching and snapping for macOS. Free.
 
@@ -12,26 +12,24 @@ Windows-style window switching and snapping for macOS. Free.
 
 WinHabit lives in the menu bar. From its icon you can change the snap keys (⌘, ⌃⌥ or ⌃⌘ plus arrows), turn the snap picker off, launch at login, and quit.
 
+## Support
+
+WinHabit is free. If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/reidniermann).
+
 ## Requirements
 
 macOS 14 or later, Apple silicon or Intel.
 
 ## Install
 
-There is no ready-made download yet, so for now you build it yourself (about a minute):
+1. Download the latest `WinHabit-x.y.z.dmg` from the [Releases page](https://github.com/reid-niermann/WinHabit-for-macOS/releases/latest).
+2. Open it and drag WinHabit to Applications.
+3. Open WinHabit. The first time, macOS will say it could not verify the app, because it is not yet signed with a paid Apple developer certificate. To allow it: open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to WinHabit.
+4. The welcome guide then asks for two permissions:
+   - **Accessibility** (required): lets WinHabit respond to its shortcuts and move and focus windows.
+   - **Screen Recording** (optional): only used to draw window thumbnails. Without it the switcher shows app icons.
 
-1. Install Apple's command line tools if you don't have them: `xcode-select --install`
-2. Download or clone this repository, then in Terminal, from its folder, run `./build.sh`
-3. Move `build/WinHabit.app` to Applications and open it.
-
-The welcome guide then asks for two permissions:
-
-- **Accessibility** (required): lets WinHabit respond to its shortcuts and move and focus windows.
-- **Screen Recording** (optional): only used to draw window thumbnails. Without it the switcher shows app icons.
-
-## Support
-
-WinHabit is free. If it's useful to you, you can [buy me a coffee](https://buymeacoffee.com/reidniermann).
+After installing an update, macOS may ask for these two permissions again.
 
 ## Privacy and security
 
@@ -49,15 +47,16 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 - The switcher lists windows on the current desktop, plus an entry for each app whose windows are full screen or on another desktop.
 - WinHabit relies on some macOS behavior Apple does not document, so a major macOS update can require an update to WinHabit.
 
-## Developing
+## Building from source
+
+Needs Apple's command line tools (`xcode-select --install`).
 
     ./build.sh        # makes build/WinHabit.app (Apple silicon + Intel)
-    ./release.sh      # makes a signed, notarized disk image; needs a Developer ID certificate (see the notes in the file)
+    ./package.sh      # makes the downloadable disk image
+    ./release.sh      # same, but signed and notarized; needs a Developer ID certificate
 
 Settings such as the version, app ID and donation link are in `config.sh`.
 The icon is drawn by `tools/make_icon.swift`.
-
-WinHabit can't be offered on the Mac App Store: App Store apps must be sandboxed, and macOS does not let sandboxed apps control other apps' windows.
 
 ## Licence
 

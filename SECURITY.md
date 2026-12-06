@@ -1,6 +1,6 @@
 # Security
 
-WinHabit for MacOS holds the Accessibility permission, so security reports are taken seriously.
+WinHabit for macOS holds the Accessibility permission, so security reports are taken seriously.
 
 ## Reporting a problem
 

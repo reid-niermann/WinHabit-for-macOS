@@ -1,7 +1,7 @@
 # Settings shared by build.sh and release.sh. Edit these before a public release.
 
 APP_NAME="WinHabit"                 # file name of the app
-DISPLAY_NAME="WinHabit for MacOS"   # name shown to people
+DISPLAY_NAME="WinHabit for macOS"   # name shown to people
 VERSION="1.0.0"          # shown to users
 BUILD="1"                # increase by one for every release
 
